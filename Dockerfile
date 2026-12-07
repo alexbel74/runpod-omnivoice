@@ -1,4 +1,4 @@
-FROM runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04
+FROM pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1 \
@@ -11,7 +11,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir omnivoice runpod soundfile hf_transfer requests
+    pip install --no-cache-dir omnivoice==0.2.1 runpod soundfile hf_transfer requests && \
+    python -c "from omnivoice import OmniVoice; print('OMNIVOICE_IMPORT_OK')"
 
 WORKDIR /app
 COPY handler.py /app/handler.py
